@@ -466,7 +466,8 @@
   },
   {
     "draft": "drafts/solar-ice-factory-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-11-29T21:57:08.836232Z"
   },
   {
     "draft": "drafts/appliance-power-consumption-2026-10-13.md",
