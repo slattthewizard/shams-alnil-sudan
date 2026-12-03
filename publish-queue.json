@@ -471,7 +471,8 @@
   },
   {
     "draft": "drafts/appliance-power-consumption-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-03T16:55:51.338359Z"
   },
   {
     "draft": "drafts/hybrid-ac-dc-pump-2026-10-13.md",
