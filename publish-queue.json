@@ -476,7 +476,8 @@
   },
   {
     "draft": "drafts/hybrid-ac-dc-pump-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-05T22:02:17.391386Z"
   },
   {
     "draft": "drafts/solar-workshops-welding-2026-10-13.md",
