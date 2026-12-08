@@ -481,7 +481,8 @@
   },
   {
     "draft": "drafts/solar-workshops-welding-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-08T03:50:46.165623Z"
   },
   {
     "draft": "drafts/solar-fans-2026-10-13.md",
