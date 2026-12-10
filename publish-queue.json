@@ -486,7 +486,8 @@
   },
   {
     "draft": "drafts/solar-fans-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-10T05:19:47.258984Z"
   },
   {
     "draft": "drafts/battery-not-charging-solar-2026-10-13.md",
