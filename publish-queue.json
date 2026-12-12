@@ -491,7 +491,8 @@
   },
   {
     "draft": "drafts/battery-not-charging-solar-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-12T07:16:52.205214Z"
   },
   {
     "draft": "drafts/must-inverter-error-codes-2026-10-13.md",
