@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
 ---
 
 <Layout
@@ -151,6 +152,20 @@ import Layout from '../layouts/Layout.astro';
   @media (max-width: 1000px) { .svc-grid { grid-template-columns: repeat(2,1fr) !important; } }
   @media (max-width: 600px) { .svc-grid { grid-template-columns: 1fr !important; } }
 </style>
+
+<!-- PRODUCTS -->
+<section id="products" style="padding:76px 24px;background:#F7F4EE;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:24px;">
+      <div>
+        <span class="kicker">متوفر الآن</span>
+        <h2 class="section-heading" style="font-size:clamp(24px,3.2vw,38px);margin:6px 0 0;">انفيرترات وبطاريات ليثيوم وألواح شمسية بأسعار اليوم</h2>
+      </div>
+      <a href="/solar-prices-sudan/#our-products" class="btn-primary">قائمة الأسعار كاملة ←</a>
+    </div>
+    <ProductGrid />
+  </div>
+</section>
 
 <!-- WHY -->
 <section style="padding:84px 24px;background:#fff;">

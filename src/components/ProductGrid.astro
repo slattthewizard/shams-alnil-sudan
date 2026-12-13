@@ -1,0 +1,54 @@
+---
+import { products, priceSdg, priceUsd, fmt, categoryLabel, UPDATED, RATE } from '../data/products';
+
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const WA = 'https://wa.me/249100589107';
+const waLink = (model: string, name: string) =>
+  `${WA}?text=${encodeURIComponent(`السلام عليكم، أريد الاستفسار عن ${name} ${model} من موقع شمس النيل`)}`;
+const href = full ? undefined : '/solar-prices-sudan/#our-products';
+---
+<div class="pg-grid">
+  {products.map((p) => {
+    const Tag = full ? 'div' : 'a';
+    return (
+      <Tag class="pg-card" href={href} id={full ? `p-${p.slug}` : undefined}>
+        <span class={`pg-tag pg-${p.category}`}>{categoryLabel[p.category]}</span>
+        <div class="pg-pic">
+          <img src={`/images/products/${p.slug}.webp`} alt={`${p.name} ${p.model} ${p.spec ?? ''}`.trim()} width="600" height="600" loading="lazy" decoding="async" />
+        </div>
+        <div class="pg-body">
+          <div class="pg-name">{p.name} <bdi>{p.model}</bdi></div>
+          {p.spec && <div class="pg-spec">{p.spec}</div>}
+          <div class="pg-price"><bdi>{fmt(priceSdg(p))}</bdi> <span>ج.س</span></div>
+          <div class="pg-usd">≈ <bdi>{fmt(priceUsd(p))}</bdi> دولار</div>
+          {full && <a class="pg-wa" href={waLink(p.model, p.name)} target="_blank" rel="noopener">اطلب عبر واتساب</a>}
+        </div>
+      </Tag>
+    );
+  })}
+</div>
+<p class="pg-note">أسعار {UPDATED} للمنتجات المتوفرة لدينا. السعر بالجنيه السوداني محسوب على سعر صرف <bdi>{fmt(RATE)}</bdi> جنيه للدولار وقد يتغير معه. لتأكيد التوفر أو الطلب تواصل معنا على واتساب <a href="https://wa.me/249100589107" style="color:#1273A8;font-weight:700;"><bdi>+249 10 058 9107</bdi></a>.</p>
+
+<style>
+  .pg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pg-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #e3ded4; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+  a.pg-card:hover { box-shadow: 0 10px 28px rgba(10,61,92,.14); transform: translateY(-2px); }
+  .pg-tag { position: absolute; top: 10px; inset-inline-start: 10px; font-size: 12px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 999px; background: #1273A8; z-index: 1; }
+  .pg-battery, .pg-aio { background: #2FA34D; }
+  .pg-panel { background: #B87700; }
+  .pg-pic { aspect-ratio: 1 / 1; background: #fff; display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .pg-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pg-body { padding: 4px 14px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .pg-name { font-weight: 700; color: #0A3D5C; font-size: 16px; line-height: 1.35; }
+  .pg-name bdi { font-weight: 800; }
+  .pg-spec { font-size: 13px; color: #5A6B76; }
+  .pg-price { margin-top: auto; padding-top: 8px; font-size: 22px; font-weight: 800; color: #C8102E; }
+  .pg-price span { font-size: 14px; font-weight: 700; }
+  .pg-usd { font-size: 13px; color: #5A6B76; }
+  .pg-wa { margin-top: 10px; display: block; text-align: center; background: #2FA34D; color: #fff; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 9px 10px; text-decoration: none; min-height: 44px; line-height: 26px; }
+  .pg-wa:hover { background: #268A40; }
+  .pg-note { font-size: 13px; color: #6B7780; margin-top: 14px; line-height: 1.7; }
+  @media (max-width: 960px) { .pg-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px) { .pg-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .pg-price { font-size: 18px; } .pg-body { padding: 4px 10px 12px; } }
+</style>

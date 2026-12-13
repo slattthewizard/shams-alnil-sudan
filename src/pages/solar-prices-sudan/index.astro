@@ -1,5 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import { products, priceSdg } from '../../data/products';
+const productSchema = {
+  "@context": "https://schema.org", "@type": "ItemList", "name": "أسعار منتجات شمس النيل للطاقة",
+  "itemListElement": products.map((p, i) => ({
+    "@type": "ListItem", "position": i + 1,
+    "item": {
+      "@type": "Product", "name": `${p.name} ${p.model}`, "description": p.spec,
+      "image": `https://shamsalnil.com/images/products/${p.slug}.webp`,
+      "brand": { "@type": "Brand", "name": p.model.split(' ')[0] },
+      "offers": { "@type": "Offer", "price": priceSdg(p), "priceCurrency": "SDG", "availability": "https://schema.org/InStock",
+        "url": `https://shamsalnil.com/solar-prices-sudan/#p-${p.slug}`, "seller": { "@id": "https://shamsalnil.com/#organization" } }
+    }
+  }))
+};
 ---
 
 <Layout
@@ -8,6 +23,7 @@ import Layout from '../../layouts/Layout.astro';
   canonical="https://shamsalnil.com/solar-prices-sudan/"
 >
 <Fragment slot="head">
+<script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "دليل أسعار الطاقة الشمسية في السودان", "serviceType": "تقدير تكلفة أنظمة الطاقة الشمسية", "description": "مسح سوق شهري لأسعار الألواح والإنفرترات والبطاريات ومضخات المياه الشمسية والمنظومات الكاملة في السودان بالدولار الأمريكي، مع شرح ما يحرك كل بند. السعر النهائي يصدر بعد مسح موقعي وعرض فني مكتوب.", "url": "https://shamsalnil.com/solar-prices-sudan/", "areaServed": [{"@type": "City", "name": "بورتسودان", "addressRegion": "السودان"}, {"@type": "City", "name": "الولاية الشمالية", "addressRegion": "السودان"}, {"@type": "City", "name": "نهر النيل", "addressRegion": "السودان"}, {"@type": "City", "name": "كسلا", "addressRegion": "السودان"}, {"@type": "City", "name": "القضارف", "addressRegion": "السودان"}, {"@type": "City", "name": "الخرطوم", "addressRegion": "السودان"}], "provider": {"@type": ["Electrician", "LocalBusiness"], "@id": "https://shamsalnil.com/#organization", "name": "شمس النيل للطاقة", "url": "https://shamsalnil.com", "logo": {"@type": "ImageObject", "url": "https://shamsalnil.com/images/og-image.webp"}, "priceRange": "$$", "telephone": "+249100589107", "email": "info@shamsalnil.com", "address": {"@type": "PostalAddress", "addressLocality": "بورتسودان", "addressRegion": "السودان", "addressCountry": "SD"}, "geo": {"@type": "GeoCoordinates", "latitude": 19.6158, "longitude": 37.2164}}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "بنود التسعير", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "مسح موقعي وقياس أحمال"}, "priceCurrency": "USD", "price": "0", "description": "زيارة الموقع وقياس الأحمال دون رسوم."}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "عرض فني مفصّل بالدولار الأمريكي"}, "priceCurrency": "USD", "description": "عرض يفصل التجهيزات والهياكل والأعمال الكهربائية والنقل والتركيب والتشغيل بنداً بنداً."}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://shamsalnil.com/"}, {"@type": "ListItem", "position": 2, "name": "أسعار الطاقة الشمسية في السودان", "item": "https://shamsalnil.com/solar-prices-sudan/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يكلف نظام الطاقة الشمسية في السودان اليوم؟", "acceptedAnswer": {"@type": "Answer", "text": "بحسب مسح أغسطس 2026 هناك مستويان. بمعدات الفئة الأولى موردة ومركّبة: منظومة 3 كيلوواط مع 5 كيلوواط ساعة بين 2,300 و2,900 دولار، و5 كيلوواط مع 10 كيلوواط ساعة بين 4,200 و5,400 دولار، و10 كيلوواط مع 20 كيلوواط ساعة بين 8,400 و10,600 دولار، و30 كيلوواط مؤسسية بين 18,600 و23,500 دولار. بمعدات السوق العام الاقتصادية تكون الأرقام أقل في القدرات الصغيرة وأعلى أحياناً في الكبيرة. الرقم النهائي لمنشأتك يصدر بعد زيارة موقع وقياس الأحمال."}}, {"@type": "Question", "name": "كم سعر لوح الطاقة الشمسية 550 أو 590 واط في السودان؟", "acceptedAnswer": {"@type": "Answer", "text": "لوح الفئة الأولى بقدرة 580 إلى 650 واط بين 105 و155 دولاراً في أغسطس 2026، أي نحو 0.17 إلى 0.24 دولار للواط، والطرف الأدنى للشراء بالجملة من بورتسودان. أما السوق العام بماركات اقتصادية فيبدأ من نحو 75 دولاراً للوح. للمقارنة كان لوح 550 واط يباع بنحو 220 دولاراً في 2023."}}, {"@type": "Question", "name": "هل انخفضت الأسعار بعد الإعفاء الجمركي في أغسطس 2026؟", "acceptedAnswer": {"@type": "Answer", "text": "أعلنت الجمارك السودانية في 4 أغسطس 2026 إعفاء المنظومات الشمسية الكاملة من الرسوم الجمركية. الأثر على سعر البيع يعتمد على تمرير التجار للوفر وعلى الشحنات الجديدة التي تدخل بعد القرار، لذلك نتوقع أن يظهر أثره تدريجياً خلال أسابيع لا فوراً. نحدّث الجداول شهرياً لرصد ذلك."}}, {"@type": "Question", "name": "كم تكلفة مضخة مياه بالطاقة الشمسية 5 أو 10 حصان؟", "acceptedAnswer": {"@type": "Answer", "text": "المضخة مع إنفرتر الضخ من دون ألواح: 5 حصان بين 1,000 و1,600 دولار، و10 حصان بين 2,000 و3,200 دولار. النظام الكامل المركّب بالألواح والهيكل والكابلات والتشغيل: 5 حصان بين 2,600 و4,500 دولار بمصفوفة 5.5 كيلوواط ذروة، و10 حصان بين 5,200 و8,800 دولار بمصفوفة 10 كيلوواط ذروة. الرقم يتحدد بالرفع الديناميكي الكلي والتدفق المطلوب لا بالحصان وحده، ولهذا نطلب بيانات البئر قبل إصدار العرض."}}, {"@type": "Question", "name": "لماذا كل الأسعار بالدولار الأمريكي وليس بالجنيه السوداني؟", "acceptedAnswer": {"@type": "Answer", "text": "كل المكونات الرئيسية مستوردة، ونحو 90% منها من الصين، فتكلفتها مرتبطة بسعر الشراء الخارجي والشحن والتخليص. الجنيه فقد جزءاً كبيراً من قيمته خلال 2025 و2026، وأي رقم بالجنيه يفقد معناه خلال أسابيع. التسعير بالدولار هو ما يجعل العرض صالحاً طوال فترة التقييم."}}, {"@type": "Question", "name": "هل هذه الأسعار هي أسعاركم؟", "acceptedAnswer": {"@type": "Answer", "text": "عمود السوق العام ليس أسعارنا، بل ما يُعرض في السوق السوداني بماركات اقتصادية، ومصدره قوائم منشورة مذكورة أسفل الصفحة. أما عمود الفئة الأولى فيعكس نطاق التوريد والتركيب الفعلي بالمعدات التي نعمل بها، ونشره هنا حتى تبني ميزانية واقعية قبل أن تطلب عرضاً. يبقى أنه نطاق لا عرض سعر: الرقم النهائي يتحدد بعد زيارة الموقع وقياس الأحمال، ويصلك في عرض فني بجدول كميات يمكن مراجعته بنداً بنداً."}}]}</script>
@@ -51,6 +67,7 @@ import Layout from '../../layouts/Layout.astro';
       <div style="display:flex;flex-wrap:wrap;gap:16px;">
         <a href="tel:+249100589107" class="btn-cream">اتصل بمهندس — <bdi>+249 10 058 9107</bdi></a>
         <a href="/#contact" class="btn-outline-white">اطلب عرضاً فنياً</a>
+        <a href="#our-products" class="btn-outline-white">أسعار منتجاتنا</a>
       </div>
     </div>
     <div class="hero-img" style="border-radius:12px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,0.3);">
@@ -75,6 +92,17 @@ import Layout from '../../layouts/Layout.astro';
       <div><div class="n">4,200-5,400 دولار</div><div class="l">منظومة 5 كيلوواط هجينة مع 10 كيلوواط ساعة تخزين، موردة ومركّبة</div></div>
     </div>
     <p class="pt-note">كل جدول في هذه الصفحة يعرض عمودين: <strong>السوق العام</strong> بماركات اقتصادية، و<strong>الفئة الأولى</strong> بمعدات مضمونة موردة ومركّبة. الفارق بينهما ليس هامشاً تجارياً بل فارق في المواصفة والضمان وتوفر قطع الغيار — وهو مشروح في <a href="#tiers" style="color:#1273A8;">قسم الفئتين</a>. نطاقات إرشادية لا عروض أسعار؛ المصادر <a href="#sources" style="color:#1273A8;">أسفل الصفحة</a>.</p>
+  </div>
+</section>
+
+<section id="our-products" style="padding:56px 24px 48px;background:#fff;scroll-margin-top:90px;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+      <h2 class="section-heading" style="font-size:clamp(22px,3vw,32px);margin:0;">أسعار منتجاتنا المتوفرة الآن: انفيرترات وبطاريات وألواح</h2>
+      <span class="stamp">أسعار ديسمبر 2026</span>
+    </div>
+    <p style="font-size:15px;color:#666;margin:0 0 22px;line-height:1.7;">هذه أسعار البيع الحالية لدى شمس النيل للطاقة للمنتجات المتوفرة في مخزوننا، بالجنيه السوداني مع ما يعادلها بالدولار. أما الجداول التالية فهي نطاقات السوق العامة للمقارنة والتخطيط.</p>
+    <ProductGrid full />
   </div>
 </section>
 
