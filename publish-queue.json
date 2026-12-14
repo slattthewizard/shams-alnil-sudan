@@ -496,7 +496,8 @@
   },
   {
     "draft": "drafts/must-inverter-error-codes-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-14T05:20:30.573723Z"
   },
   {
     "draft": "drafts/battery-backup-hours-2026-10-13.md",
