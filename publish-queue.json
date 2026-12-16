@@ -501,7 +501,8 @@
   },
   {
     "draft": "drafts/battery-backup-hours-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-16T07:12:11.435060Z"
   },
   {
     "draft": "drafts/drip-irrigation-solar-2026-10-13.md",
