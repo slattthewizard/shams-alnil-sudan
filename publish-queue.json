@@ -506,7 +506,8 @@
   },
   {
     "draft": "drafts/drip-irrigation-solar-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-17T19:25:20.966933Z"
   },
   {
     "draft": "drafts/solar-panel-tilt-angle-sudan-2026-10-13.md",
