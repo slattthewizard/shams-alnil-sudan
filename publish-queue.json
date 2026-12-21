@@ -516,7 +516,8 @@
   },
   {
     "draft": "drafts/solar-grain-mill-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-21T22:16:20.115004Z"
   },
   {
     "draft": "drafts/ats-changeover-switch-2026-10-13.md",
