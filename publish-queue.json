@@ -531,7 +531,8 @@
   },
   {
     "draft": "drafts/solar-fish-farm-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-27T19:14:42.631326Z"
   },
   {
     "draft": "drafts/solar-water-cooler-2026-10-13.md",
