@@ -541,7 +541,8 @@
   },
   {
     "draft": "drafts/three-phase-solar-inverter-2026-10-13.md",
-    "published": false
+    "published": true,
+    "publishedAt": "2026-12-31T21:05:55.224441Z"
   },
   {
     "draft": "drafts/solis-inverter-error-codes-2026-10-13.md",
